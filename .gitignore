@@ -1,0 +1,9 @@
+data/
+ref/
+truth/
+*.bam
+*.bai
+*.vcf
+*.vcf.gz
+*.tbi
+results/compare/
