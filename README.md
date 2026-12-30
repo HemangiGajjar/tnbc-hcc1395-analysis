@@ -45,3 +45,29 @@ Of the 107 passed variants, 72 fell in the evaluated positions.
 - Calls were not restricted to the exome capture target regions.
 - The benchmark covers only trusted regions with at least 20 reads in both samples.
 - Predicted impact does not show that a variant drives cancer.
+
+## Stage 2: whole genome analysis of chr17
+Data: SEQC2 whole genome BAMs WGS_EA_T_1 and WGS_EA_N_1. Script: `bash scripts/02_chr17_wgs.sh`
+
+| Measure | Tumor | Normal |
+|---|---|---|
+| Reads on chr17 | 46,393,464 | 43,435,543 |
+| Mean depth | 57.9 | 59.3 |
+
+- 7,945 candidates, 1,265 passed filtering (1,130 SNVs, 117 indels, 18 other).
+- 17 protein-affecting variants; 16 of them were also found in the exome analysis.
+- TP53 p.Arg175His: tumor 1 reference / 58 alternate reads; normal 53 / 0.
+- Benchmark (trusted regions, depth 20 or more): 1,018 matched, 94 missed, 87 extra; recall 92%, precision 92%.
+
+### Loss of heterozygosity
+At 57,641 positions that are heterozygous in the normal, the tumor shows only one version at
+97-100% of positions in each 5 Mb window, except 20-30 Mb (33% and 77%), around the centromere.
+Together with the R175H result, this indicates loss of the other TP53 allele.
+
+![chr17 loss of heterozygosity](results/wgs/loh/chr17_loh.png)
+
+### Stage 2 limitations
+- chr17 only, one replicate, cell line; no germline resource, panel of normals or contamination estimate.
+- The benchmark reference set was built partly from data of this kind, so it is not fully independent.
+- Depth ratios are relative; absolute copy number was not determined.
+- MYH4 is in the reference set and was called in the exome data but not seen in the genome reads (unexplained).
